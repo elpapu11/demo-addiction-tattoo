@@ -1,0 +1,435 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --background: 0 0% 2%;
+    --foreground: 0 0% 96%;
+    --card: 0 0% 7%;
+    --card-foreground: 0 0% 96%;
+    --popover: 0 0% 5%;
+    --popover-foreground: 0 0% 96%;
+    --primary: 0 0% 100%;
+    --primary-foreground: 0 0% 2%;
+    --secondary: 0 0% 7%;
+    --secondary-foreground: 0 0% 96%;
+    --muted: 0 0% 12%;
+    --muted-foreground: 0 0% 55%;
+    --accent: 0 85% 42%;
+    --accent-foreground: 0 0% 100%;
+    --destructive: 0 62.8% 30.6%;
+    --destructive-foreground: 0 0% 98%;
+    --border: 0 0% 16%;
+    --input: 0 0% 16%;
+    --ring: 0 85% 42%;
+    --radius: 2px;
+  }
+
+  * {
+    @apply border-border;
+  }
+
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    font-family: 'Inter', sans-serif;
+    background-color: #050505;
+    color: #F5F5F5;
+    overflow-x: hidden;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  h1, h2, h3, h4, h5, h6 {
+    font-family: 'Bebas Neue', sans-serif;
+    text-transform: uppercase;
+    letter-spacing: 0.02em;
+  }
+}
+
+@layer components {
+  .font-display {
+    font-family: 'Bebas Neue', sans-serif;
+  }
+
+  .font-body {
+    font-family: 'Inter', sans-serif;
+  }
+
+  .text-blood {
+    color: #C1121F;
+  }
+
+  .bg-blood {
+    background-color: #C1121F;
+  }
+
+  .bg-void {
+    background-color: #050505;
+  }
+
+  .bg-charcoal {
+    background-color: #121212;
+  }
+
+  .bg-graphite {
+    background-color: #2B2B2B;
+  }
+
+  .border-subtle {
+    border-color: #333333;
+  }
+
+  .text-smoke {
+    color: #F5F5F5;
+  }
+
+  .text-silver {
+    color: #B8B8B8;
+  }
+
+  .text-dim {
+    color: #A0A0A0;
+  }
+
+  /* Button primary — WhatsApp CTA */
+  .btn-primary {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    padding: 1rem 2rem;
+    background-color: #C1121F;
+    color: #FFFFFF;
+    font-family: 'Inter', sans-serif;
+    font-weight: 600;
+    font-size: 0.875rem;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    border: none;
+    border-radius: 2px;
+    cursor: pointer;
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    text-decoration: none;
+  }
+
+  .btn-primary:hover {
+    background-color: #780000;
+    transform: translateY(-2px);
+    box-shadow: 0 8px 25px rgba(193, 18, 31, 0.35);
+  }
+
+  .btn-primary:active {
+    transform: translateY(0);
+  }
+
+  /* Button secondary */
+  .btn-secondary {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    padding: 1rem 2rem;
+    background-color: transparent;
+    color: #F5F5F5;
+    font-family: 'Inter', sans-serif;
+    font-weight: 600;
+    font-size: 0.875rem;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    border: 1px solid #333333;
+    border-radius: 2px;
+    cursor: pointer;
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    text-decoration: none;
+  }
+
+  .btn-secondary:hover {
+    border-color: #C1121F;
+    color: #C1121F;
+    transform: translateY(-2px);
+  }
+
+  /* Button ghost — outline light */
+  .btn-ghost {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    padding: 0.75rem 1.5rem;
+    background-color: transparent;
+    color: #B8B8B8;
+    font-family: 'Inter', sans-serif;
+    font-weight: 500;
+    font-size: 0.8125rem;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    border: 1px solid #2B2B2B;
+    border-radius: 2px;
+    cursor: pointer;
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    text-decoration: none;
+  }
+
+  .btn-ghost:hover {
+    border-color: #F5F5F5;
+    color: #F5F5F5;
+    background-color: rgba(245, 245, 245, 0.05);
+  }
+
+  /* Section spacing */
+  .section-padding {
+    padding-top: 100px;
+    padding-bottom: 100px;
+  }
+
+  @media (max-width: 768px) {
+    .section-padding {
+      padding-top: 60px;
+      padding-bottom: 60px;
+    }
+  }
+
+  /* Container */
+  .container-landing {
+    width: 100%;
+    max-width: 1200px;
+    margin-left: auto;
+    margin-right: auto;
+    padding-left: 24px;
+    padding-right: 24px;
+  }
+
+  @media (max-width: 768px) {
+    .container-landing {
+      padding-left: 16px;
+      padding-right: 16px;
+    }
+  }
+
+  /* Gallery image hover */
+  .gallery-item {
+    position: relative;
+    overflow: hidden;
+    border-radius: 2px;
+    cursor: pointer;
+  }
+
+  .gallery-item img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    filter: grayscale(100%);
+    transition: filter 0.5s ease, transform 0.6s cubic-bezier(0.4, 0, 0.2, 1);
+  }
+
+  .gallery-item:hover img {
+    filter: grayscale(0%);
+    transform: scale(1.05);
+  }
+
+  .gallery-item .gallery-label {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    padding: 1rem;
+    background: linear-gradient(transparent, rgba(5, 5, 5, 0.9));
+    transform: translateY(100%);
+    transition: transform 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+  }
+
+  .gallery-item:hover .gallery-label {
+    transform: translateY(0);
+  }
+
+  /* Step card for How It Works */
+  .step-card {
+    background-color: #121212;
+    border: 1px solid #1a1a1a;
+    border-radius: 2px;
+    padding: 2rem;
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  }
+
+  .step-card:hover {
+    border-color: #333333;
+    transform: translateY(-4px);
+  }
+
+  .step-number {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 3rem;
+    color: #C1121F;
+    line-height: 1;
+    margin-bottom: 1rem;
+    opacity: 0.7;
+  }
+
+  /* FAQ accordion */
+  .faq-item {
+    border-bottom: 1px solid #1a1a1a;
+    padding: 1.5rem 0;
+  }
+
+  .faq-question {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    cursor: pointer;
+    font-weight: 500;
+    font-size: 0.9375rem;
+    color: #F5F5F5;
+    transition: color 0.3s ease;
+  }
+
+  .faq-question:hover {
+    color: #C1121F;
+  }
+
+  .faq-answer {
+    max-height: 0;
+    overflow: hidden;
+    transition: max-height 0.4s cubic-bezier(0.4, 0, 0.2, 1), padding 0.4s ease;
+    color: #A0A0A0;
+    font-size: 0.875rem;
+    line-height: 1.7;
+  }
+
+  .faq-answer.open {
+    max-height: 200px;
+    padding-top: 0.75rem;
+  }
+
+  /* Style tag pills */
+  .style-tag {
+    display: inline-flex;
+    align-items: center;
+    padding: 0.5rem 1rem;
+    background-color: #121212;
+    border: 1px solid #2B2B2B;
+    border-radius: 2px;
+    color: #B8B8B8;
+    font-family: 'Inter', sans-serif;
+    font-size: 0.8125rem;
+    font-weight: 500;
+    text-transform: uppercase;
+    letter-spacing: 0.03em;
+    transition: all 0.3s ease;
+  }
+
+  .style-tag:hover {
+    border-color: #C1121F;
+    color: #F5F5F5;
+    background-color: rgba(193, 18, 31, 0.08);
+  }
+
+  /* Floating WhatsApp button */
+  .fab-whatsapp {
+    position: fixed;
+    bottom: 24px;
+    right: 24px;
+    z-index: 100;
+    width: 56px;
+    height: 56px;
+    background-color: #25D366;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 0 4px 20px rgba(37, 211, 102, 0.3);
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    text-decoration: none;
+  }
+
+  .fab-whatsapp:hover {
+    transform: scale(1.1) translateY(-2px);
+    box-shadow: 0 6px 30px rgba(37, 211, 102, 0.45);
+  }
+
+  .fab-whatsapp svg {
+    width: 28px;
+    height: 28px;
+    fill: #FFFFFF;
+  }
+
+  @media (max-width: 768px) {
+    .fab-whatsapp {
+      bottom: 16px;
+      right: 16px;
+      width: 52px;
+      height: 52px;
+    }
+  }
+
+  /* Scroll reveal animations */
+  .reveal {
+    opacity: 0;
+    transform: translateY(40px);
+    transition: opacity 0.8s cubic-bezier(0.4, 0, 0.2, 1), transform 0.8s cubic-bezier(0.4, 0, 0.2, 1);
+  }
+
+  .reveal.visible {
+    opacity: 1;
+    transform: translateY(0);
+  }
+
+  .reveal-delay-1 { transition-delay: 0.1s; }
+  .reveal-delay-2 { transition-delay: 0.2s; }
+  .reveal-delay-3 { transition-delay: 0.3s; }
+  .reveal-delay-4 { transition-delay: 0.4s; }
+  .reveal-delay-5 { transition-delay: 0.5s; }
+
+  /* Section label micro text */
+  .section-label {
+    font-family: 'Inter', sans-serif;
+    font-size: 0.6875rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.15em;
+    color: #C1121F;
+    margin-bottom: 1rem;
+  }
+
+  /* Divider line */
+  .divider {
+    width: 40px;
+    height: 2px;
+    background-color: #C1121F;
+  }
+
+  /* Piercing section secondary */
+  .section-secondary {
+    opacity: 0.7;
+  }
+
+  /* Mobile nav */
+  .mobile-nav-overlay {
+    position: fixed;
+    inset: 0;
+    background-color: rgba(5, 5, 5, 0.95);
+    backdrop-filter: blur(20px);
+    z-index: 90;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 2rem;
+  }
+
+  .mobile-nav-overlay a {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 2rem;
+    color: #F5F5F5;
+    text-decoration: none;
+    letter-spacing: 0.05em;
+    transition: color 0.3s ease;
+  }
+
+  .mobile-nav-overlay a:hover {
+    color: #C1121F;
+  }
+}
